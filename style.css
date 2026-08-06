@@ -8,6 +8,7 @@
   --accent: #c9a66b;
   --border: #e2dccf;
   --max-width: 1080px;
+  --header-max-width: 1300px;
 }
 
 * {
@@ -49,21 +50,36 @@ img {
 }
 
 .header-inner {
-  max-width: var(--max-width);
+  max-width: var(--header-max-width);
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 1.3rem;
   padding: 1rem 1.5rem;
 }
 
 .site-title {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--primary-dark);
   text-decoration: none;
   letter-spacing: 0.02em;
+  max-width: 170px;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.header-logo-link {
+  display: block;
+  flex-shrink: 0;
+}
+
+.site-logo {
+  height: 72px;
+  width: auto;
+  display: block;
 }
 
 .nav-toggle {
@@ -75,21 +91,27 @@ img {
   cursor: pointer;
 }
 
+.main-nav {
+  width: 660px;
+  max-width: 100%;
+}
+
 .main-nav ul {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  justify-content: space-between;
+  gap: 0.2rem;
   margin: 0;
   padding: 0;
 }
 
 .main-nav a {
   display: block;
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 0.75rem;
   text-decoration: none;
   color: var(--text-soft);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   border-radius: 6px;
   transition: background 0.2s, color 0.2s;
   white-space: nowrap;
@@ -112,16 +134,22 @@ img {
   .main-nav {
     display: none;
     width: 100%;
+    max-width: none;
   }
   .main-nav.open {
     display: block;
   }
   .header-inner {
     flex-wrap: wrap;
+    justify-content: space-between;
   }
   .main-nav ul {
     flex-direction: column;
+    justify-content: flex-start;
     padding-bottom: 1rem;
+  }
+  .header-logo-link {
+    display: none;
   }
 }
 
@@ -377,7 +405,34 @@ img {
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 2rem 1.5rem;
-  text-align: center;
   color: var(--text-soft);
   font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.footer-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.footer-text {
+  text-align: left;
+}
+
+@media (max-width: 500px) {
+  .site-footer {
+    justify-content: center;
+    text-align: center;
+  }
+  .footer-text {
+    text-align: center;
+  }
 }
